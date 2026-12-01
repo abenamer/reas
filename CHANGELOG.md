@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.1-draft: 2026-12-01
+
+- Added an execution protocol to CLAUDE.md and AGENTS.md that bounds implementation work: lock two to four rule files before code; commit once to one architecture, one state representation, and one dispatch choice; build a working slice with at most one or two seam tests per component before any failure-mode, diagnostic, or doctest work; harden only after the public types and seams compile and pass; run the crate's own checks during implementation and the repository gate once at the end; stop after a fix touches more than two files or needs a third attempt, and report five lines.
+- REAS-TEST-001 states that its lists describe the finished suite, not the order of writing, and that the suite is built in two phases. REAS-RUST-006 names `cargo check` and the changed crate's tests as the step check. REAS-FOUND-003 stops at the task's files when a copied pattern must be fixed.
+
 ## 1.9.0-draft: 2026-11-22
 
 - Stated the purpose of REAS: an instrument gauge, not the black box. The README opens with it, Foundations makes it authoritative, and CLAUDE.md and AGENTS.md make it operational: a routine pass needs its outcome and evidence reference; a finding needs what failed, why it matters, how sure the evidence is, whether it needs intervention, and what remains uncertain; a possible investigation is a recommendation to the maintainer.
