@@ -3,7 +3,7 @@ type: Engineering Standard
 title: Security at seams
 description: Trust boundaries, sizes from outside data, unsafe code, duplicate implementations, and output encoding.
 tags: [security, rust, trust-boundary, unsafe, simd]
-updated: 2026-11-20
+updated: 2026-12-10
 ---
 
 # Security at seams
@@ -33,6 +33,7 @@ Required.
 ### Scope
 
 Applies to every application with an endpoint, a credential, or a third-party dependency.
+The dependency rules also apply to every lockfile a repository commits, including the lockfile of an example, a template, or a package that nothing in the repository builds: a project that copies the repository inherits the lockfile as data, and an advisory in it reaches that project.
 A private tool records an exception for the CI jobs as the exposure clause above describes.
 
 ### Rules
@@ -51,6 +52,7 @@ Before you implement a component that handles payments, personal data, or creden
 
 Run a dependency vulnerability scan with `cargo deny check` in CI.
 Run it on each pull request and on a schedule, because advisories arrive without a code change.
+For a lockfile that no build in the repository resolves, scan the file itself with `cargo audit --file`, and fail on a yanked version as well as on an advisory.
 Restrict dependency sources to the registries you approve in the `sources` section of `deny.toml`.
 A dependency with a build script or a proc-macro runs code on the build machine.
 Use `cargo vet` with imported audit sets from organizations you name in `supply-chain/config.toml`, and run `cargo vet check` in CI.
@@ -63,7 +65,7 @@ Document the project's own unsafe code as [REAS-SEC-004](#reas-sec-004) specifie
 
 ### Verification
 
-- CI: a `cargo deny check` job on pull requests and on a daily schedule; a `cargo vet check` job where dependencies are vetted.
+- CI: a `cargo deny check` job on pull requests and on a daily schedule; a `cargo vet check` job where dependencies are vetted; a `cargo audit --file` run over each committed lockfile that no build resolves, with a planted lockfile that the scan must fail, as [REAS-DOC-006](documentation.md#reas-doc-006) specifies.
 - Review question: which new dependencies carry a build script or a proc-macro that no trusted audit covers, and where is their review recorded?
 
 ### Limits

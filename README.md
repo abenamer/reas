@@ -2,7 +2,7 @@
 
 REAS is an opinionated engineering standard for Rust code. It favors explicit domain types, state machines, and **human-navigable ports and adapters**. It also defines rules for technical documentation.
 
-**Current version:** 1.9.1-draft. This is a draft, not a Rust framework, a runtime dependency, or an officially certified standard.
+**Current version:** 1.9.2-draft. This is a draft, not a Rust framework, a runtime dependency, or an officially certified standard.
 
 ## What REAS is for
 
@@ -51,16 +51,19 @@ Install the documentation dependency, then run it:
 
 ```bash
 python -m pip install -r requirements-docs.txt
-scripts/check.sh all        # documentation checker, its tests, and the stable Cargo checks
+scripts/check.sh all        # documentation checker, its tests, the stable Cargo checks, and the advisory scan
 scripts/check.sh nightly    # expected-error-code doctests and the fuzz target; needs cargo-fuzz
 ```
+
+The advisory scan needs `cargo install cargo-audit --locked`.
+It reads the example lockfiles as data, because a project that copies this repository inherits them.
 
 The checker validates the REAS frontmatter profile, index reachability, rule declarations, local destinations, and Markdown fragments.
 See its [supported syntax and limits](standard/checker.md).
 It does not establish full OKF or ASD-STE100 compliance.
 
 The [examples](examples/README.md) are separate Cargo packages.
-GitHub Actions runs Cargo checks, tests, Clippy, formatting checks, and nightly diagnostic-code doctests.
+GitHub Actions runs Cargo checks, tests, Clippy, formatting checks, nightly diagnostic-code doctests, and a daily advisory scan of every committed lockfile.
 The [self-audit](standard/self-audit.md) identifies the code revision verified by each cited run.
 
 ## Status and contribution

@@ -1,0 +1,16 @@
+# Planted violation for `scripts/check.sh audit` (REAS-DOC-006).
+# This is not a Cargo.lock: nothing builds it, and the dependency graph does not read it.
+# smallvec 0.6.9 carries RUSTSEC-2019-0009 and RUSTSEC-2019-0012; the scan must fail here.
+version = 3
+
+[[package]]
+name = "planted"
+version = "0.0.0"
+dependencies = [
+ "smallvec",
+]
+
+[[package]]
+name = "smallvec"
+version = "0.6.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
