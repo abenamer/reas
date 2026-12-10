@@ -8,7 +8,7 @@ updated: 2026-12-10
 
 # REAS self-audit
 
-**Status: Actions [run 41](https://github.com/abenamer/reas/actions/runs/46584141275) passed for implementation commit `9901615` on 2026-12-01: five jobs, none skipped, retried, or timed out. Local checks passed on the same tree before the commit.**
+**Status: Actions [run 45](https://github.com/abenamer/reas/actions/runs/48436927015) and [advisory-scan run 1](https://github.com/abenamer/reas/actions/runs/48436927213) passed for implementation commit `a0c2e63` on 2026-12-10: six jobs, none skipped, retried, or timed out. Local checks passed on the same tree before the commit.**
 
 This audit is an instrument reading, as [REAS-FOUND-005](foundations.md#reas-found-005) specifies.
 It holds the current revision's evidence and one line per earlier revision.
@@ -27,9 +27,9 @@ The language review does not establish full ASD-STE100 compliance; see the [lang
 | `scripts/check.sh rust`: fuzz crate Clippy and rustfmt | Passed | stable toolchain |
 | `scripts/check.sh audit`: advisory scan of the four lockfiles, yanked versions denied | Passed | cargo-audit 0.23.0 on 2026-12-10; the planted lockfile fails as required. Before the lockfile update of this revision the trust-boundary lockfiles failed: RUSTSEC-2026-0649, 0650, 0659 in `serde_json` 1.0.154 and three yanked `serde` 1.0.229 crates. |
 | Mutation pass, trust-boundary example: `cargo mutants` | Completed; no pass criterion | Tool result: 69 mutants in 21 s, 52 killed, 16 unviable, 1 missed (`MAX_PAYLOAD_LEN`, `*` replaced with `+`). Maintainer disposition: the missed mutant is an accepted survivor, non-contractual configuration, noted at the constant. The test double is excluded by `.cargo/mutants.toml`; its acceptance and rejection paths have their own tests. |
-| `scripts/check.sh nightly`: expected diagnostic codes and the 30-second fuzz run | Passed in CI | run 41, `nightly-doctests` job; not run locally this revision |
-| MSRV `cargo +1.88.0 check` | Passed in CI | run 41, `msrv` job; not run locally this revision |
-| Differential tests on aarch64 | Passed in CI | run 41, `rust-examples-arm64` job; no aarch64 machine locally |
+| `scripts/check.sh nightly`: expected diagnostic codes and the 30-second fuzz run | Passed in CI | run 45, `nightly-doctests` job; not run locally this revision |
+| MSRV `cargo +1.88.0 check` | Passed in CI and locally | run 45, `msrv` job; trust-boundary also checked locally after the lockfile update |
+| Differential tests on aarch64 | Passed in CI | run 45, `rust-examples-arm64` job; no aarch64 machine locally |
 | `cargo deny check`, `cargo vet check` | Not run | Not installed. The examples are not applications, so the source and audit rules of REAS-SEC-001 do not apply; its lockfile rule does, and the `audit` row covers it. |
 | Miri | Not run | Every example forbids `unsafe`; no native path exists. |
 | ASD-STE100 language review of the 1.9.0-draft text | Not run | See the review record. |
@@ -60,6 +60,7 @@ The run pages and Git history hold the per-job detail.
 
 | Version | Run | Commit | Outcome |
 | --- | --- | --- | --- |
+| 1.9.1-draft | [run 41](https://github.com/abenamer/reas/actions/runs/46584141275) | `9901615` | Passed, five jobs |
 | 1.8.0-draft | [run 28](https://github.com/abenamer/reas/actions/runs/45064945526) | `64bdf70` | Passed, five jobs |
 | 1.7.0-draft | [run 24](https://github.com/abenamer/reas/actions/runs/44831443937) | `843b94d` | Passed, five jobs |
 | 1.6.0-draft | [run 20](https://github.com/abenamer/reas/actions/runs/44820161148) | `f208fb5` | Passed, five jobs; first MSRV job |
