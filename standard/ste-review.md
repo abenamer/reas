@@ -44,6 +44,7 @@ Version 1.6.0-draft rewrote every rule into the Intent, Enforcement, Scope, Rule
 Version 1.7.0-draft added [Native code](native-code.md) and the REAS-NATIVE family.
 Version 1.8.0-draft added [Foundations](foundations.md) and the REAS-FOUND family.
 Version 1.9.0-draft added REAS-FOUND-004, REAS-FOUND-005, Limits sections, and the instrument-gauge text in the README and agent files.
+Version 1.9.1-draft added the execution protocol to the agent files, and 1.9.2-draft added the lockfile sentences of REAS-SEC-001.
 That text is outside the scope of this record and has had no language review.
 
 The README, agent instructions, templates, and examples README also received plain-language edits.

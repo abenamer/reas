@@ -3,7 +3,7 @@ type: Audit Report
 title: REAS self-audit
 description: Current evidence that this repository meets its own checks, and one line per earlier revision.
 tags: [quality, documentation, audit]
-updated: 2026-12-01
+updated: 2026-12-10
 ---
 
 # REAS self-audit
@@ -25,11 +25,12 @@ The language review does not establish full ASD-STE100 compliance; see the [lang
 | `scripts/check.sh rust`: typestate example | Passed | check, 3 unit tests, 4 doctests, Clippy, rustfmt, doc build |
 | `scripts/check.sh rust`: trust-boundary example | Passed | check, 29 unit tests, 3 doctests, Clippy, rustfmt, doc build |
 | `scripts/check.sh rust`: fuzz crate Clippy and rustfmt | Passed | stable toolchain |
+| `scripts/check.sh audit`: advisory scan of the four lockfiles, yanked versions denied | Passed | cargo-audit 0.23.0 on 2026-12-10; the planted lockfile fails as required. Before the lockfile update of this revision the trust-boundary lockfiles failed: RUSTSEC-2026-0649, 0650, 0659 in `serde_json` 1.0.154 and three yanked `serde` 1.0.229 crates. |
 | Mutation pass, trust-boundary example: `cargo mutants` | Completed; no pass criterion | Tool result: 69 mutants in 21 s, 52 killed, 16 unviable, 1 missed (`MAX_PAYLOAD_LEN`, `*` replaced with `+`). Maintainer disposition: the missed mutant is an accepted survivor, non-contractual configuration, noted at the constant. The test double is excluded by `.cargo/mutants.toml`; its acceptance and rejection paths have their own tests. |
 | `scripts/check.sh nightly`: expected diagnostic codes and the 30-second fuzz run | Passed in CI | run 41, `nightly-doctests` job; not run locally this revision |
 | MSRV `cargo +1.88.0 check` | Passed in CI | run 41, `msrv` job; not run locally this revision |
 | Differential tests on aarch64 | Passed in CI | run 41, `rust-examples-arm64` job; no aarch64 machine locally |
-| `cargo deny check`, `cargo vet check` | Not run | Not installed; the examples are not applications under REAS-SEC-001's scope. |
+| `cargo deny check`, `cargo vet check` | Not run | Not installed. The examples are not applications, so the source and audit rules of REAS-SEC-001 do not apply; its lockfile rule does, and the `audit` row covers it. |
 | Miri | Not run | Every example forbids `unsafe`; no native path exists. |
 | ASD-STE100 language review of the 1.9.0-draft text | Not run | See the review record. |
 
@@ -43,12 +44,13 @@ Every job runs one subcommand of `scripts/check.sh`.
 | `standard/**`, root `*.md`, `templates/**` | `docs` | frontmatter, index reachability, rule shape and Limits, quality tests, retired terms, links, freshness |
 | `scripts/check_docs.py`, `tests/**`, `requirements-docs.txt` | `docs` | the checker's unit tests, with a planted violation for each gate |
 | `examples/*/src/**`, `examples/*/Cargo.toml`, `examples/*/Cargo.lock` | `rust-examples`, `rust-examples-arm64`, `msrv` | check, test, Clippy, rustfmt, doc build with warnings denied, on x86_64, aarch64, and Rust 1.88.0 |
+| every `Cargo.lock`, `tests/fixtures/planted-advisory.lock` | `audit`, daily | advisory scan with yanked versions denied; the planted lockfile must fail |
 | `examples/trust-boundary/fuzz/**` | `rust-examples`, `nightly-doctests` | Clippy and rustfmt on stable; build and a 30-second run on nightly |
 | `examples/trust-boundary/.cargo/mutants.toml` | none | Read only by a local `cargo mutants` run; not a CI gate by design under REAS-TEST-001. |
 | Compile-fail doctests | `nightly-doctests` | expected diagnostic codes asserted |
 | Native paths | `rust-examples` | zero by construction: every example sets `unsafe_code = "forbid"`, no FFI, no CPU-gated path |
 | `scripts/check.sh` | every job | a defect in the script fails every job |
-| `.github/workflows/docs.yml` | none beyond its own execution | a syntax error fails every job; a wrong step name does not |
+| `.github/workflows/docs.yml`, `.github/workflows/audit.yml` | none beyond their own execution | a syntax error fails every job; a wrong step name does not |
 | `LICENSE-*`, `.gitignore`, `rust-toolchain.toml` | none | not asserted |
 
 ## Earlier revisions
@@ -71,4 +73,5 @@ The [checker reference](checker.md) states the supported structural checks.
 Its metadata checks do not establish the truth of verification claims.
 Stable rustdoc does not assert expected error codes; nightly rustdoc asserts their presence, not the absence of extra diagnostics.
 The mutation pass establishes that one test distinguishes the code from each killed mutant; it says nothing about defects no mutation operator produces.
+The advisory scan establishes that no locked version matched a published advisory at scan time; the planted lockfile establishes that the scanner detects advisories, not that its database was current.
 Historical identifier reuse requires review of [the identifier record](rule-identifiers.md).

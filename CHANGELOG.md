@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.9.2-draft: 2026-12-10
+
+- Adoption finding from a project that vendors this repository: the committed lockfiles of the examples reach every adopter as data, and the repository had no check on them. `cargo audit` found three `serde_json` advisories (RUSTSEC-2026-0649, 0650, 0659) and three yanked `serde` versions in the trust-boundary lockfiles, published four days after the last push. The lockfiles are updated.
+- REAS-SEC-001 states that its dependency rules apply to every committed lockfile, including one that nothing in the repository builds, and names `cargo audit --file` for such a lockfile with yanked versions treated as failures.
+- `scripts/check.sh audit` scans the four lockfiles and fails unless a planted lockfile with a published advisory also fails, as REAS-DOC-006 specifies. A new workflow runs it on each push and pull request and daily, because advisories arrive without a code change. `scripts/check.sh all` includes it.
+
 ## 1.9.1-draft: 2026-12-01
 
 - Added an execution protocol to CLAUDE.md and AGENTS.md that bounds implementation work: lock two to four rule files before code; commit once to one architecture, one state representation, and one dispatch choice; build a working slice with at most one or two seam tests per component before any failure-mode, diagnostic, or doctest work; harden only after the public types and seams compile and pass; run the crate's own checks during implementation and the repository gate once at the end; stop after a fix touches more than two files or needs a third attempt, and report five lines.

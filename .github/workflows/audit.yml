@@ -1,0 +1,23 @@
+name: Advisory scan
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  # REAS-SEC-001: advisories arrive without a code change, so the scan also runs daily.
+  schedule:
+    - cron: '17 6 * * *'
+
+# scripts/check.sh is the one list of checks (REAS-DOC-006). This job runs its
+# audit subcommand over every committed lockfile and the planted violation.
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.99.1
+      - name: Install cargo-audit
+        run: cargo install cargo-audit --locked
+      - name: Advisory scan of every committed lockfile
+        run: scripts/check.sh audit
